@@ -1,0 +1,70 @@
+{
+  "name": "n8n Watchtower • Demo",
+  "nodes": [
+    {
+      "name": "Teste manual",
+      "id": "ed032983-b7cc-4165-8880-05903e0a5399",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Exemplos",
+      "id": "58b6b390-4544-4180-83b3-7e56083e6332",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        0
+      ],
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{\"nome\": \"Sincronização ERP\", \"valores\": [100, 1]}, {\"nome\": \"Importação CSV\", \"valores\": [50, 4]}, {\"nome\": \"Triagem\", \"valores\": [20, 6]}, {\"nome\": \"Integração sem tráfego\", \"valores\": [0, 0]}].map(dados=>({json:{dados}}))"
+      }
+    },
+    {
+      "name": "Analisar",
+      "id": "690b0b35-e2bd-448e-9f02-5cedce1e66a2",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        500,
+        0
+      ],
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function calcular(d){const [total,erros]=d.valores;\nconst taxa=total?100*erros/total:null;\nreturn {status:!total?'Sem dados':taxa>=20?'Crítico':taxa>=5?'Atenção':'Estável',valor:total?taxa.toFixed(1)+'%':'—',detalhe:erros+' falhas em '+total+' execuções na janela.'}}\nreturn $input.all().map(({json:m})=>({json:{...m,...calcular(m.dados)}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Exemplos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exemplos": {
+      "main": [
+        [
+          {
+            "node": "Analisar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

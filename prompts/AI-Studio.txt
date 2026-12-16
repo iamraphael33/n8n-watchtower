@@ -1,0 +1,1 @@
+Saúde das automações. Compare a taxa de falhas com os limites de atenção (5%) e criticidade (20%). Use os exemplos de database/01.sql e as regras do README. Permita editar Execuções, falhas, restaurar e navegar por teclado. Não acione serviços externos.

@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+privado/
+
+node_modules/
+frame*.png
