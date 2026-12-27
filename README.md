@@ -1,10 +1,10 @@
-# n8n-watchtower
+# n8n Watchtower
 
-**n8n Watchtower · Saúde das automações**
+**Indicadores de falhas em automações**
 
 Compare a taxa de falhas com os limites de atenção (5%) e criticidade (20%).
 
-[Vídeo de 36 segundos](docs/Demo.mp4) · [Painel offline](Painel.html) · [Implantação](docs/Implantacao.md) · [Entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
+[Vídeo de 36 segundos](docs/Demo.mp4) · [Painel offline](Painel.html) · [Implantação](docs/Implantacao.md)
 
 ## Experimento sem credenciais
 
@@ -46,3 +46,14 @@ python tests/painel.py
 ```
 
 Foram verificados os quatro estados esperados, a equivalência entre códigos de análise, o tratamento de respostas inválidas, as interações no Chromium e a importação visual no editor. Os avisos de credencial são esperados. Ainda falta executar o conjunto Docker, PostgreSQL, Ollama, memória e agenda.
+
+## Ambiente leve para testes
+
+O arquivo opcional requer Docker Compose 2.24.4 ou superior. Para abrir o editor local com PostgreSQL sem iniciar o Ollama, prepare o `.env` conforme o guia de instalação. Use um projeto por vez em máquinas com pouca memória.
+
+```sh
+docker compose -f docker-compose.yml -f compose.leve.yaml config --services
+docker compose -f docker-compose.yml -f compose.leve.yaml up -d
+```
+
+Repita os dois parâmetros `-f` ao gerenciar esse ambiente. O modo leve não desliga contêineres já ativos e não substitui o modelo por uma API. Mantenha as automações que exigem IA local desativadas. O procedimento completo do guia continua disponível para quem usa o modelo local.

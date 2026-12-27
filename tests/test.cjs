@@ -7,3 +7,8 @@ const validate=output=>Function('$input','$',w[5].parameters.jsCode)({first:()=>
 assert.ok(validate('abc').erro)
 assert.equal(validate(JSON.stringify({parecer:'ok',status:'inventado'})).status,rows[0].json.status)
 console.log('OK')
+
+for(const dados of [null,{}, {nome:'Qual o ticket médio?',valores:[5,6]}, {nome:'Teste',valores:['1',2]}]){
+ const mock=[{json:{dados}}]
+ for(const n of [d[2],w[3]])assert.equal(run(n,mock)[0].json.status,'Dados inválidos')
+}

@@ -35,7 +35,7 @@
       ],
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "function calcular(d){const [total,erros]=d.valores;\nconst taxa=total?100*erros/total:null;\nreturn {status:!total?'Sem dados':taxa>=20?'Crítico':taxa>=5?'Atenção':'Estável',valor:total?taxa.toFixed(1)+'%':'—',detalhe:erros+' falhas em '+total+' execuções na janela.'}}\nreturn $input.all().map(({json:m})=>({json:{...m,...calcular(m.dados)}}));"
+        "jsCode": "function calcular(d){const entrada=d?.valores;\nif(!Array.isArray(entrada)||entrada.length!==2||!entrada.every(Number.isSafeInteger)||entrada[1]<0||entrada[1]>entrada[0])return {status:'Dados inválidos',valor:'—',detalhe:'Confira os dados de origem antes de prosseguir.'};\nconst [total,erros]=d.valores;\nconst taxa=total?100*erros/total:null;\nreturn {status:!total?'Sem dados':taxa>=20?'Crítico':taxa>=5?'Atenção':'Estável',valor:total?taxa.toFixed(1)+'%':'—',detalhe:erros+' falhas em '+total+' execuções na janela.'}}\nreturn $input.all().map(({json:m})=>({json:{...m,...calcular(m.dados)}}));"
       }
     }
   ],
